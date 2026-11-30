@@ -405,14 +405,16 @@ var CONFIG = {
       setTimeout(function(){var v=visible();if(idx<v.length-1)render(idx+1);else result()},260);
     })});
     var bk=el.querySelector(".back");if(bk)bk.addEventListener("click",function(){render(idx-1)});
-    focusQuiz();
+    if(started)focusQuiz();
   }
   function result(){
     R=classify(ans);var vis=visible();hideAll();bar(vis.length+1,vis.length+1);res.classList.add("on");
     var T={quente:["Vale a pena conversar com a nossa equipe!","Pelas suas respostas, o seu caso merece ser analisado. Deixe seu nome e WhatsApp que a equipe chama você."],
            morno:["O seu caso pede uma análise mais de perto.","Algumas respostas precisam de um olhar cuidadoso. Deixe seu nome e WhatsApp que a equipe explica a sua situação."],
+           descartado:["Esta orientação é para gestantes e mães com bebê de até 3 meses.","Pelo que você respondeu, o seu caso não se encaixa nesta página. Obrigado por fazer o teste!"],
            frio:["Cada caso é diferente.","Só com uma conversa dá para entender a sua situação. Se quiser, deixe seu nome e WhatsApp que a equipe tira as suas dúvidas."]}[R.classe];
     quiz.querySelector(".res-t").textContent=T[0];quiz.querySelector(".res-p").textContent=T[1];
+    var lf=quiz.querySelector("form.lead");lf.style.display=R.classe==="descartado"?"none":"";
     evt("quiz_complete",{classificacao:R.classe});focusQuiz();
   }
   res.querySelector(".back").addEventListener("click",function(){render(visible().length-1)});
